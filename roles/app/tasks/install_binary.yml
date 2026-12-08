@@ -1,0 +1,10 @@
+---
+- name: Install the validator app package
+  ansible.builtin.include_tasks: tasks/install_package.yml
+  vars:
+    package_base_url: "{{ canton.app.binary_source_url }}"
+    package_component: app
+    package_version: "{{ canton.app.version }}"
+    package_files:
+      - { src: "bin/{{ app_service_default_binary_name }}", dest: "{{ app_bin_dir }}/{{ service_identifier }}", mode: "0755" }
+      - { src: "lib/{{ app_service_default_jar_file_name }}", dest: "{{ app_lib_file_path }}", mode: "0644" }

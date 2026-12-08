@@ -1,0 +1,71 @@
+name: Publish binary
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - group_vars/all.yml
+      - group_vars/devnet.yml
+      - group_vars/testnet.yml
+      - group_vars/mainnet.yml
+      - .github/workflows/publish-binary.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only devnet sets versions so far: add group_vars/testnet.yml and group_vars/mainnet.yml to env_files
+# (space separated) once they do.
+# Changing a rule rebuilds the published versions from the same images and replaces them at the
+# same URL (the old ones are kept under <version>/replaced/). Runs only from main, via the
+# publish-binary environment that holds the SPACES_* secrets.
+jobs:
+  participant:
+    uses: encapsulate-xyz/.github/.github/workflows/publish-binary.yml@main
+    with:
+      project: canton
+      component: participant # the inventory type
+      version_key: .canton.participant.version
+      image_key: .canton.participant.source_url
+      env_files: group_vars/devnet.yml
+      files: |
+        /app/bin/canton -> bin/canton
+        /app/lib/canton-{.canton.participant.jar_ext}.jar -> lib/canton-{.canton.participant.jar_ext}.jar
+    secrets: inherit
+
+  app:
+    uses: encapsulate-xyz/.github/.github/workflows/publish-binary.yml@main
+    with:
+      project: canton
+      component: app # the inventory type
+      version_key: .canton.app.version
+      image_key: .canton.app.source_url
+      env_files: group_vars/devnet.yml
+      files: |
+        /app/splice-node/bin/splice-node -> bin/splice-node
+        /app/splice-node/lib/splice-node.jar -> lib/splice-node.jar
+    secrets: inherit
+
+  wallet:
+    uses: encapsulate-xyz/.github/.github/workflows/publish-binary.yml@main
+    with:
+      project: canton
+      component: wallet # the inventory type
+      version_key: .canton.wallet.version
+      image_key: .canton.wallet.source_url
+      env_files: group_vars/devnet.yml
+      files: |
+        /usr/share/nginx/html -> share/html
+    secrets: inherit
+
+  cns:
+    uses: encapsulate-xyz/.github/.github/workflows/publish-binary.yml@main
+    with:
+      project: canton
+      component: cns # the inventory type
+      version_key: .canton.cns.version
+      image_key: .canton.cns.source_url
+      env_files: group_vars/devnet.yml
+      files: |
+        /usr/share/nginx/html -> share/html
+    secrets: inherit

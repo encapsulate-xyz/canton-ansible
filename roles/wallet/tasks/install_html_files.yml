@@ -1,0 +1,10 @@
+---
+- name: Install the wallet package
+  ansible.builtin.include_tasks: tasks/install_package.yml
+  vars:
+    package_base_url: "{{ canton.wallet.binary_source_url }}"
+    package_component: wallet
+    package_version: "{{ canton.wallet.version }}"
+    package_files:
+      # the role writes its own config.js
+      - { src: share/html/, dest: "{{ wallet_bin_dir }}/", mode: "0644", exclude: ["{{ wallet_config_file_name }}"] }

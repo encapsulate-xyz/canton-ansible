@@ -17,8 +17,8 @@
     directories: "{{ participant_directories }}"
     log_file_path: "{{ participant_log_file_path }}"
 
-- name: Include extract binaries task
-  ansible.builtin.include_tasks: extract_binaries.yml
+- name: Include install binary task
+  ansible.builtin.include_tasks: install_binary.yml
 
 - name: Copy logback xml file
   ansible.builtin.copy:
