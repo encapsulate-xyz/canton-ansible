@@ -1,0 +1,10 @@
+---
+- name: Install the cns package
+  ansible.builtin.include_tasks: tasks/install_package.yml
+  vars:
+    package_base_url: "{{ canton.cns.binary_source_url }}"
+    package_component: cns
+    package_version: "{{ canton.cns.version }}"
+    package_files:
+      # the role writes its own config.js
+      - { src: share/html/, dest: "{{ cns_bin_dir }}/", mode: "0644", exclude: ["{{ cns_config_file_name }}"] }

@@ -1,0 +1,10 @@
+---
+- name: Install the participant package
+  ansible.builtin.include_tasks: tasks/install_package.yml
+  vars:
+    package_base_url: "{{ canton.participant.binary_source_url }}"
+    package_component: participant
+    package_version: "{{ canton.participant.version }}"
+    package_files:
+      - { src: bin/canton, dest: "{{ participant_bin_dir }}/{{ service_identifier }}", mode: "0755" }
+      - { src: "lib/{{ participant_service_default_jar_file_name }}", dest: "{{ participant_lib_file_path }}", mode: "0644" }

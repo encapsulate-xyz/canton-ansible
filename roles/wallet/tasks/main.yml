@@ -14,8 +14,8 @@
     directories: "{{ wallet_directories }}"
     log_file_path: "{{ wallet_log_file_path }}"
 
-- name: Include extract html files task
-  ansible.builtin.include_tasks: extract_html_files.yml
+- name: Include install html files task
+  ansible.builtin.include_tasks: install_html_files.yml
 
 - name: Copy configuration template files
   ansible.builtin.template:
