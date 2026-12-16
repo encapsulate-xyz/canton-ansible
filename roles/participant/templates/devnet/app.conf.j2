@@ -26,9 +26,23 @@ canton {
 
   participants {
     participant {
+      # Splice 0.11.0: the validator app no longer creates the participant's identity, it waits until Canton has done it.
+      # Canton keeps an identity that is already in the database. A restore takes it from the identities dump instead.
       init = {
+{% if recover_validator | default(false) | bool %}
           generate-topology-transactions-and-keys = false
           identity.type = manual
+{% else %}
+          generate-topology-transactions-and-keys = true
+          identity = {
+            type = auto
+            identifier = {
+              type = explicit
+              # must be the same as canton-identifier-config.participant of the validator app
+              name = "{{ canton.app.participant_id }}"
+            }
+          }
+{% endif %}
       }
 
       sequencer-client {

@@ -37,5 +37,5 @@
           ansible.builtin.include_tasks: tasks/verify_service.yml
           vars:
             log_file_path: "{{ participant_log_file_path }}"
-            # a new participant opens its ledger APIs only after the validator app initialises it, the metrics server opens at startup
+            # a participant being restored opens its ledger APIs only after the validator app initialises it, the metrics server opens at startup
             health_url: "http://localhost:{{ canton.participant.ports.metrics_port }}/-/healthy"
